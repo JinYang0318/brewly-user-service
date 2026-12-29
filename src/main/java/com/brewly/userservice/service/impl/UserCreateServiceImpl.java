@@ -7,7 +7,7 @@ import com.brewly.userservice.mapper.UsersMapper;
 import com.brewly.userservice.model.UserProfile;
 import com.brewly.userservice.model.Users;
 import com.brewly.userservice.repository.UserProfileRepository;
-import com.brewly.userservice.repository.UserRepository;
+import com.brewly.userservice.repository.UsersRepository;
 import com.brewly.userservice.request.UserProfileCreateRequest;
 import com.brewly.userservice.response.UserProfileCreateResponse;
 import com.brewly.userservice.service.UserCreateService;
@@ -21,7 +21,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class UserCreateServiceImpl implements UserCreateService {
 
-    private final UserRepository userRepository;
+    private final UsersRepository usersRepository;
     private final UserProfileRepository userProfileRepository;
     private final UsersMapper usersMapper;
     private final UserProfileMapper userProfileMapper;
@@ -38,7 +38,7 @@ public class UserCreateServiceImpl implements UserCreateService {
     }
 
     private void validateEmailNotExists(String email) {
-        if (userRepository.existsByEmail(email)) {
+        if (usersRepository.existsByEmail(email)) {
             throw new ConflictException(
                     ErrorCode.EMAIL_ALREADY_EXISTS.format(email)
             );
@@ -46,7 +46,7 @@ public class UserCreateServiceImpl implements UserCreateService {
     }
 
     private Users createUser(UserProfileCreateRequest request) {
-        return userRepository.save(usersMapper.mapToEntity(request, passwordEncoder));
+        return usersRepository.save(usersMapper.mapToEntity(request, passwordEncoder));
     }
 
     private UserProfile createUserProfile(UserProfileCreateRequest request, Users user){

@@ -7,6 +7,7 @@ public enum ErrorCode {
 
     // User
     USER_NOT_FOUND("User with ID %s not found"),
+    USER_NOT_FOUND_BY_EMAIL("User not found with email: %s"),
     PREFERRED_NAME_ALREADY_EXISTS("Preferred name '%s' already exists"),
     EMAIL_ALREADY_EXISTS("Email '%s' already exists"),
 
