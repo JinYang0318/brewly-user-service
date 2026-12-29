@@ -3,6 +3,9 @@ package com.brewly.userservice.mapper;
 import com.brewly.userservice.dto.BaseAuditDTO;
 import com.brewly.userservice.dto.UserProfileDTO;
 import com.brewly.userservice.model.UserProfile;
+import com.brewly.userservice.model.Users;
+import com.brewly.userservice.request.UserProfileCreateRequest;
+import com.brewly.userservice.response.UserProfileCreateResponse;
 import com.brewly.userservice.response.UserProfileResponse;
 import com.brewly.userservice.util.DateTimeUtil;
 import org.mapstruct.Mapper;
@@ -26,4 +29,17 @@ public interface UserProfileMapper {
     @Mapping(target = "userProfileDto", source = "userProfile")
     @Mapping(target = "baseAuditDTO", source = "userProfile")
     UserProfileResponse mapToResponse(UserProfile userProfile);
+
+    @Mapping(target = "userProfileId", ignore = true)
+    @Mapping(target = "user", source = "user")
+    UserProfile mapToEntity(
+            UserProfileCreateRequest request,
+            Users user
+    );
+
+    @Mapping(target = "userId", source = "user.userId")
+    @Mapping(target = "email", source = "user.email")
+    @Mapping(target = "role", source = "user.role")
+    @Mapping(target = "userProfileId", source = "userProfileId")
+    UserProfileCreateResponse mapToProfileCreateResponse(UserProfile userProfile);
 }

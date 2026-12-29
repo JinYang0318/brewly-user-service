@@ -19,6 +19,16 @@ public class GlobalExceptionHandler {
         return getErrorMessageRequest(HttpStatus.NOT_FOUND, e);
     }
 
+    @ExceptionHandler(ConflictException.class)
+    public ResponseEntity<Object> handleConflictException(ConflictException e) {
+        return getErrorMessageRequest(HttpStatus.CONFLICT, e);
+    }
+
+    @ExceptionHandler(BadRequestException.class)
+    public ResponseEntity<Object> handleBadRequestException(BadRequestException e) {
+        return getErrorMessageRequest(HttpStatus.BAD_REQUEST, e);
+    }
+
     private ResponseEntity<Object> getErrorMessageRequest(HttpStatus httpStatus, Exception e) {
         return new ResponseEntity<>(ErrorMessage.builder().message(e.getMessage()).build(), httpStatus);
     }

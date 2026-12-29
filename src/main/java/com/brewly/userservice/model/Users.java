@@ -28,4 +28,7 @@ public class Users {
 
     @Column(name = "is_active")
     private Integer isActive;
+
+    @OneToOne(mappedBy = "user")
+    UserProfile userProfile;
 }
