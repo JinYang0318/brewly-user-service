@@ -32,6 +32,13 @@ public interface UserProfileMapper {
 
     @Mapping(target = "userProfileId", ignore = true)
     @Mapping(target = "user", source = "user")
+    @Mapping(target = "createdBy", constant = "SYSTEM")
+    @Mapping(
+            target = "createdDate",
+            expression = "java(java.time.LocalDateTime.now())"
+    )
+    @Mapping(target = "updatedBy", ignore = true)
+    @Mapping(target = "updatedDate", ignore = true)
     UserProfile mapToEntity(
             UserProfileCreateRequest request,
             Users user

@@ -10,4 +10,5 @@ public record BaseAuditDTO(
         String createdBy,
         OffsetDateTime updatedDate,
         String updatedBy
-) {}
+) {
+}
