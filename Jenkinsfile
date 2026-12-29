@@ -46,7 +46,7 @@ pipeline {
       stage('Build Docker Image') {
           steps {
               dir('C:\\Users\\User\\Documents\\Brewly\\infrastructure') {
-                  bat 'docker compose build brewly-user-service'
+                  bat 'docker compose build user-service'
               }
           }
       }
