@@ -18,13 +18,5 @@ spring:
       connection-timeout: 30000
       pool-name: BrewlyHikariPool
 
-  jpa:
-    hibernate:
-      ddl-auto: update
-    show-sql: true
-    properties:
-      hibernate:
-        format_sql: true
-
   jackson:
     time-zone: Asia/Kuala_Lumpur
