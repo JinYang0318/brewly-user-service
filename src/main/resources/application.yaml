@@ -23,4 +23,4 @@ spring:
 
 security:
   jwt:
-    secret: ${JWT_SECRET}
+    secret: ${JWT_SECRET:lwoJaJxKBxpfY8wNkfd8oHKeevHZfu2htn+O6U4PR6I=}
