@@ -58,7 +58,7 @@ pipeline {
 
           steps {
               dir('C:\\Users\\User\\Documents\\Brewly\\infrastructure') {
-                  bat 'docker compose up -d'
+                  bat 'docker compose up -d user-service'
               }
           }
       }
