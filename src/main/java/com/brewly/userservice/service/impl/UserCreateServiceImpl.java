@@ -40,7 +40,8 @@ public class UserCreateServiceImpl implements UserCreateService {
     private void validateEmailNotExists(String email) {
         if (usersRepository.existsByEmail(email)) {
             throw new ConflictException(
-                    ErrorCode.EMAIL_ALREADY_EXISTS.format(email)
+                    ErrorCode.EMAIL_ALREADY_EXISTS,
+                    email
             );
         }
     }
@@ -49,7 +50,7 @@ public class UserCreateServiceImpl implements UserCreateService {
         return usersRepository.save(usersMapper.mapToEntity(request, passwordEncoder));
     }
 
-    private UserProfile createUserProfile(UserProfileCreateRequest request, Users user){
+    private UserProfile createUserProfile(UserProfileCreateRequest request, Users user) {
         return userProfileRepository.save(userProfileMapper.mapToEntity(request, user));
     }
 }

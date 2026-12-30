@@ -22,8 +22,10 @@ public class CustomUserDetailsService implements UserDetailsService {
         Users user = usersRepository.findByEmail(email)
                 .orElseThrow(() ->
                         new NotFoundException(
-                                ErrorCode.USER_NOT_FOUND_BY_EMAIL.format(email)
-                        ));
+                                ErrorCode.USER_NOT_FOUND_BY_EMAIL,
+                                email
+                        )
+                );
 
         validateUserActive(user);
 

@@ -12,24 +12,41 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @Slf4j
 public class GlobalExceptionHandler {
     @ExceptionHandler(NotFoundException.class)
-    public ResponseEntity<Object> handleNotFoundException(NotFoundException e) {
+    public ResponseEntity<ErrorResponse> handleNotFoundException(NotFoundException e) {
         log.error("NotFoundException occurred: {}", e.getMessage(), e);
-        log.error("Not found: {}", e.getMessage(), e);
 
         return getErrorMessageRequest(HttpStatus.NOT_FOUND, e);
     }
 
     @ExceptionHandler(ConflictException.class)
-    public ResponseEntity<Object> handleConflictException(ConflictException e) {
+    public ResponseEntity<ErrorResponse> handleConflictException(ConflictException e) {
+        log.error("ConflictException occurred: {}", e.getMessage(), e);
+
         return getErrorMessageRequest(HttpStatus.CONFLICT, e);
     }
 
     @ExceptionHandler(BadRequestException.class)
-    public ResponseEntity<Object> handleBadRequestException(BadRequestException e) {
+    public ResponseEntity<ErrorResponse> handleBadRequestException(BadRequestException e) {
+        log.error("BadRequestException occurred: {}", e.getMessage(), e);
+
         return getErrorMessageRequest(HttpStatus.BAD_REQUEST, e);
     }
 
-    private ResponseEntity<Object> getErrorMessageRequest(HttpStatus httpStatus, Exception e) {
-        return new ResponseEntity<>(ErrorMessage.builder().message(e.getMessage()).build(), httpStatus);
+    private ResponseEntity<ErrorResponse> getErrorMessageRequest(
+            HttpStatus httpStatus, RuntimeException e) {
+
+        String errorCode = switch (e) {
+            case NotFoundException ex -> ex.getErrorCode();
+            case ConflictException ex -> ex.getErrorCode();
+            case BadRequestException ex -> ex.getErrorCode();
+            default -> "GEN-001";
+        };
+
+        ErrorResponse response = ErrorResponse.builder()
+                .code(errorCode)
+                .message(e.getMessage())
+                .build();
+
+        return ResponseEntity.status(httpStatus).body(response);
     }
 }

@@ -16,7 +16,7 @@ public class ValidateUtil {
 
         if (request == null) {
             throw new BadRequestException(
-                    ErrorCode.INVALID_REQUEST.format()
+                    ErrorCode.INVALID_REQUEST
             );
         }
 
@@ -30,7 +30,8 @@ public class ValidateUtil {
         requiredFields.forEach((field, value) -> {
             if (value == null || value.isBlank()) {
                 throw new BadRequestException(
-                        ErrorCode.REQUIRED_FIELD_MISSING.format(field)
+                        ErrorCode.REQUIRED_FIELD_MISSING,
+                        field
                 );
             }
         });

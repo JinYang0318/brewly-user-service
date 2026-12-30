@@ -22,9 +22,13 @@ public class UserRetrievalServiceImpl implements UserRetrievalService {
     private final UserProfileMapper userProfileMapper;
 
     @Override
-    public UserProfileResponse findUserProfileByUserProfileId(Long userProfileId) throws NotFoundException {
+    public UserProfileResponse findUserProfileByUserProfileId(Long userProfileId)
+            throws NotFoundException {
+
         return userProfileRepository.findById(userProfileId)
                 .map(userProfileMapper::mapToResponse)
-                .orElseThrow(() -> new NotFoundException(ErrorCode.USER_NOT_FOUND.format(userProfileId)));
+                .orElseThrow(() ->
+                        new NotFoundException(ErrorCode.USER_NOT_FOUND, userProfileId)
+                );
     }
 }
