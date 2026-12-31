@@ -15,7 +15,6 @@ import lombok.experimental.FieldDefaults;
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class UserProfileResponse {
-    Long userProfileId;
     UserProfileDTO userProfileDto;
     BaseAuditDTO baseAuditDTO;
 }

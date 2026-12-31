@@ -4,6 +4,7 @@ import lombok.Builder;
 
 @Builder
 public record UserProfileDTO(
+        Long userProfileId,
         String firstName,
         String lastName,
         String preferredName,

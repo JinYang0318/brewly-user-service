@@ -25,7 +25,6 @@ public interface UserProfileMapper {
     @Mapping(target = "updatedBy", source = "updatedBy")
     BaseAuditDTO mapToBaseAuditDTO(UserProfile userProfile);
 
-    @Mapping(target = "userProfileId", source = "userProfileId")
     @Mapping(target = "userProfileDto", source = "userProfile")
     @Mapping(target = "baseAuditDTO", source = "userProfile")
     UserProfileResponse mapToResponse(UserProfile userProfile);
